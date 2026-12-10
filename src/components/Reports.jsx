@@ -1,0 +1,9 @@
+export default function Reports({students,departments,courses,attendance,marks}) {
+  const avg=marks.length?(marks.reduce((a,m)=>a+Number(m.score),0)/marks.length).toFixed(1):"—";
+  const present=attendance.filter(a=>a.status==="Present").length;
+  const pct=attendance.length?Math.round(present/attendance.length*100):0;
+  return <section className="page-content"><div className="page-heading"><div><h1>Reports & Analytics</h1><p>A summary of academic and administrative records.</p></div><button className="secondary" onClick={()=>window.print()}>Print report</button></div>
+    <div className="report-grid"><div className="report-card"><span>Students</span><strong>{students.length}</strong><small>Across {departments.length} departments</small></div><div className="report-card"><span>Courses</span><strong>{courses.length}</strong><small>Registered courses</small></div><div className="report-card"><span>Average score</span><strong>{avg}{avg!=="—"?"%":""}</strong><small>From {marks.length} assessments</small></div><div className="report-card"><span>Attendance rate</span><strong>{attendance.length?`${pct}%`:"—"}</strong><small>{present} present out of {attendance.length} entries</small></div></div>
+    <div className="panel"><h2>Students by department</h2>{departments.map(d=>{const count=students.filter(s=>s.department===d.name).length;const width=students.length?count/students.length*100:0;return <div className="bar-row" key={d.id}><div><span>{d.name}</span><b>{count}</b></div><div className="bar-track"><div className="bar-fill" style={{width:`${width}%`}}/></div></div>})}{!departments.length&&<p className="muted">Add departments to see this report.</p>}</div>
+  </section>;
+}
